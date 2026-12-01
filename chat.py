@@ -39,11 +39,17 @@ def main():
         {"role": "system", "content": "你是一个简洁的中文助手，回答控制在三句话以内。"}
     ]
 
-    print("AI 助手 v0.1 ｜ 输入 exit 退出")
+    print("AI 助手 v0.1 ｜ 输入 /clear 清空对话，输入 exit 退出")
     while True:
         user_input = input("你：").strip()
         if user_input == "" or user_input == "exit":
             break
+
+        # 新功能：/clear 把历史清空，只留下最初的那句 system 设定
+        if user_input == "/clear":
+            history = [history[0]]
+            print("（已清空对话历史）")
+            continue
 
         history.append({"role": "user", "content": user_input})   # 记住我问了什么
         reply = ask(history)                                      # 问模型
