@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--foreground); font-family: var(--app-font, system-ui); font-size: 14px; }
+  .wrap { width: 700px; padding: 2px 0 6px; }
+  h1 { font-size: 17px; margin: 0 0 2px; font-weight: 650; letter-spacing: -.2px; }
+  .sub { color: var(--muted-foreground); font-size: 12.5px; margin-bottom: 14px; }
+  .ladder { position: relative; padding-left: 34px; }
+  .ladder::before { content: ""; position: absolute; left: 13px; top: 10px; bottom: 18px; width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--border) 55%); opacity: .5; }
+  .lv { position: relative; margin-bottom: 9px; border: 1px solid var(--border); border-radius: 9px;
+        padding: 8px 11px 9px; background: color-mix(in srgb, var(--card) 55%, transparent); }
+  .lv::before { content: attr(data-n); position: absolute; left: -27px; top: 8px;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--card);
+    border: 1.5px solid var(--border); color: var(--muted-foreground);
+    font-size: 11.5px; font-weight: 700; display: grid; place-items: center; }
+  .lv.now { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .lv.now::before { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .lv.done::before { content: "✓"; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .top { display: flex; align-items: baseline; gap: 8px; }
+  .t { font-weight: 620; font-size: 13.5px; }
+  .min { margin-left: auto; color: var(--muted-foreground); font-size: 11.5px; white-space: nowrap; }
+  .kp { color: var(--muted-foreground); font-size: 12px; margin-top: 3px; }
+  .kp b { color: var(--foreground); font-weight: 600; }
+  .chk { font-size: 12px; margin-top: 4px; }
+  .chk span { opacity: .62; }
+  .tag { font-size: 10.5px; padding: 1px 6px; border-radius: 20px; border: 1px solid var(--border);
+         color: var(--muted-foreground); }
+  .tag.acc { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>「本地 AI 助手」— 一个项目，八关长大</h1>
+  <div class="sub">一关只学一个知识点；每关都有能给别人看的检查点（跑起来的屏幕 / GitHub 上的仓库 / 能讲 3 分钟）</div>
+
+  <div class="ladder">
+    <div class="lv done" data-n="">
+      <div class="top"><div class="t">0 · 环境 + 骨架</div><div class="min">✅ 我已搭好并跑通</div></div>
+      <div class="kp">Python 3.12 虚拟环境 <b>.venv</b>、chat.py、双击启动的 <b>启动助手.bat</b></div>
+      <div class="chk"><span>检查点：</span>双击 → 屏幕上 AI 真的回你话 <span class="tag acc">已通过</span></div>
+    </div>
+
+    <div class="lv now" data-n="1">
+      <div class="top"><div class="t">1 · 让它记住你（多轮对话）</div><div class="min">今晚 30 min</div></div>
+      <div class="kp">知识点：<b>列表 + 字典 拼成的"对话历史"</b> —— 模型本身没有记忆，每次你得把历史一起发过去</div>
+      <div class="chk"><span>检查点：</span>先问"我叫什么"，它答不上；说完名字再问，它答得上来</div>
+    </div>
+
+    <div class="lv" data-n="2">
+      <div class="top"><div class="t">2 · 关掉再开还认得你</div><div class="min">30 min</div></div>
+      <div class="kp">知识点：<b>文件读写 + json.dumps/loads</b>（和 C 的 fwrite/fread 一个用途）</div>
+      <div class="chk"><span>检查点：</span>退出程序 → 重开 → 它直接说"上次我们聊到…"</div>
+    </div>
+
+    <div class="lv" data-n="3">
+      <div class="top"><div class="t">3 · 把散装代码装进"类"</div><div class="min">40 min</div></div>
+      <div class="kp">知识点：<b>class / __init__ / self</b> —— 就是一个 struct 加上自己的成员函数，history 变成它的"成员变量"</div>
+      <div class="chk"><span>检查点：</span>功能一点没变，但代码里出现 <b>class ChatBot</b>，main 只剩 5 行</div>
+    </div>
+
+    <div class="lv" data-n="4">
+      <div class="top"><div class="t">4 · 字一个一个蹦出来</div><div class="min">30 min</div></div>
+      <div class="kp">知识点：<b>流式输出 stream=True</b> + 逐行读 JSON（这也是 ChatGPT 网页那个打字效果的原理）</div>
+      <div class="chk"><span>检查点：</span>回答不再等半天，边生成边显示</div>
+    </div>
+
+    <div class="lv" data-n="5">
+      <div class="top"><div class="t">5 · 让它上 GitHub（第一次 push）</div><div class="min">40 min</div></div>
+      <div class="kp">知识点：<b>git init / add / commit / push</b> —— 你的第一个真实项目有了公开地址</div>
+      <div class="chk"><span>检查点：</span>手机浏览器打开 <b>github.com/你的用户名/ai-chat</b> 能看见代码 <span class="tag">外部检查点</span></div>
+    </div>
+
+    <div class="lv" data-n="6">
+      <div class="top"><div class="t">6 · 让它读你的资料（RAG v0）</div><div class="min">60 min</div></div>
+      <div class="kp">知识点：<b>Embedding + 相似度检索</b> —— 先把文档切块、算向量、找出最相关的 3 段塞进提问里</div>
+      <div class="chk"><span>检查点：</span>丢进一本教材 PDF，问"第 3 章讲了什么"，答出来并带原文片段</div>
+    </div>
+
+    <div class="lv" data-n="7">
+      <div class="top"><div class="t">7 · 换成网页界面</div><div class="min">60 min</div></div>
+      <div class="kp">知识点：<b>Streamlit</b> —— 二十行代码把命令行变成能截图的网页</div>
+      <div class="chk"><span>检查点：</span>浏览器里能聊，能截一张图放进 README</div>
+    </div>
+
+    <div class="lv" data-n="8">
+      <div class="top"><div class="t">8 · 变成简历上的一行</div><div class="min">60 min</div></div>
+      <div class="kp">知识点：<b>README / 架构图 / 3 分钟项目自述</b>（面试就问这个）</div>
+      <div class="chk"><span>检查点：</span>发给同学，他不问你就看懂这项目在干嘛 <span class="tag">面试资产</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
